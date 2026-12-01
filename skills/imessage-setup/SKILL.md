@@ -50,7 +50,7 @@ On the Mac, run `${CLAUDE_PLUGIN_ROOT}/scripts/mac_health_check.sh` once to see 
 | 3 | Mac: sign in to Messages | Owner | Claude opens it: `open -a Messages`. The owner signs in with the line's Apple ID. Messages, Settings, iMessage: **Enable Messages in iCloud** ticked, **Start new conversations from** the phone number, email addresses unticked. | owner confirms; the app's **Signed in to Messages** row turns green later |
 | 4 | Mac: test Messages alone | Owner | Send one iMessage from the Mac's Messages to the owner's other phone and reply. Do this before installing: if Messages itself can't send, the gateway can't either. | message and reply show on the Mac |
 | 5 | Get the token | Claude in Chrome | Dashboard: **Devices › iMessage Devices › Add Device**. If asked **How do you want to send iMessage?**, click **Use a Mac**. Keep the **iMessage Gateway Setup** window open. Do not copy or read out the token. | the window shows the download link and the token |
-| 6 | Download and install the app | Claude, with a yes | Ask the owner to copy the download link (**this link**) to Claude, or download it in Safari on this Mac. Name the file and its size before downloading. Download into a new empty folder, open the `.dmg` with `hdiutil attach`, copy the `.app` into `/Applications` (`ditto`), then `hdiutil detach`. Open it from Applications: `open -a "/Applications/<name>.app"`. If macOS asks "are you sure you want to open it", the owner clicks **Open**. | health check: `gateway app installed in Applications` |
+| 6 | Download and install the app | Claude, with a yes | See **Step 6 in detail** below. | health check: `gateway app installed in Applications` |
 | 7 | Terms and sign-in | Owner | The owner reads the **Terms of Use**, ticks the box and clicks **Continue** (Claude does not accept terms for them). On **Welcome Back**, the owner clicks **Copy** on the dashboard and pastes the token into **TOKEN**, then **Sign In**. | the dashboard shows **New device connected!** and the Mac appears on **iMessage Devices** |
 | 8 | Setup list | Owner, Claude guiding | In the app's **Set up this Mac**: tick **Voice notes** or **Calling** only if wanted, then **Continue**. For each row the owner clicks the row's button and answers the macOS prompt: **Signed in to Messages**, **Full Disk Access** (System Settings, Privacy & Security, Full Disk Access, the app on; quit and reopen when asked), **Control Messages** (click **OK**), **Notifications**, **Open at login**. **Auto-fix** runs every one-click fix. | every Setup row green; no red *required steps are missing* banner |
 | 9 | Stay awake | Claude, with a yes, owner types the password | Preferred: the app's **Setup › Stay awake 24/7 › Turn sleep off**. Or in the owner's own terminal: `sudo pmset -a sleep 0 disksleep 0 displaysleep 0 standby 0 autopoweroff 0 powernap 0 hibernatemode 0`. Claude never types the sudo password. On a desktop Mac also: System Settings, Energy, **Start up automatically after a power failure** and **Wake for network access** on. | `pmset -g` shows `sleep 0` and `disksleep 0`; health check sleep rows PASS |
@@ -62,6 +62,36 @@ On the Mac, run `${CLAUDE_PLUGIN_ROOT}/scripts/mac_health_check.sh` once to see 
 | 15 | Test | Owner + Claude | Run the **HighLevel connector check** below first. Then the owner approves one test to their own iPhone, sent as **SMS** from **that** sub-account (routing picks iMessage). The owner replies. | arrives as a blue bubble from this line's number; the reply shows in the HighLevel conversation |
 
 For any by-hand step, give the owner the taps in one short numbered list and wait.
+
+### Step 6 in detail: download and install
+
+The download link (**this link** in the Add Device window, or `https://getimessage.mysmsgateway.app` for the standard build) does not say what kind of file it serves. It can be a disk image, a zip or an installer package. **Never assume `.dmg`:** `hdiutil attach` on a zip fails with `attach failed - image not recognized`.
+
+1. Tell the owner the link and that the file is about 50 MB, and get a yes. Make a new empty folder and download into it without an extension:
+
+   ```bash
+   mkdir -p ~/mycrmsim-download && cd ~/mycrmsim-download
+   curl -fL -o gateway-download "<link>"
+   ```
+
+2. Find out what it is: `file gateway-download`.
+
+3. Install by type:
+
+   | `file` says | Install |
+   |---|---|
+   | `zlib compressed data`, `bzip2 compressed data`, `lzfse`, `Apple Disk Image` or plain `data` (a `.dmg`) | `hdiutil attach gateway-download -nobrowse -readonly`, read the mount point it prints, `ditto "<mount>/<name>.app" "/Applications/<name>.app"`, then `hdiutil detach "<mount>"` |
+   | `Zip archive data` | `ditto -x -k gateway-download ./unzipped`, then `ditto "unzipped/<name>.app" "/Applications/<name>.app"` |
+   | `xar archive` (a `.pkg`) | `open gateway-download` after renaming it to `gateway.pkg`. The macOS installer opens: the owner clicks through it and types the Mac's password. Never run `sudo installer` for them |
+   | `HTML document` or a few KB | The link served a web page, not the app. Ask the owner to open **this link** in Safari on this Mac and download it there |
+
+   `<name>` is whatever `.app` is inside: list it with `ls`, do not guess. If an older copy is already in Applications, quit the app first (ask), then replace it.
+
+4. Remove the quarantine flag only if macOS refuses to open it and the owner agrees: `xattr -dr com.apple.quarantine "/Applications/<name>.app"`. Normally the owner just clicks **Open** on macOS's "downloaded from the internet" prompt.
+
+5. Open it from Applications: `open "/Applications/<name>.app"`. Then run the health check: the app must be in Applications, not Downloads, or updates and permissions do not stick.
+
+6. Delete `~/mycrmsim-download` once the app opens (ask first).
 
 ### ⚠️ HighLevel connector check — do this before Step 15
 

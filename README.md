@@ -173,7 +173,7 @@ Not readable from the shell: Messages signed in to the right Apple ID, Full Disk
 | 3 | Mac: sign in to Messages, Messages in iCloud, start new conversations from the phone number | Owner (Claude opens Messages) | owner confirms |
 | 4 | Mac: one iMessage from Messages to another phone, and a reply | Owner | message and reply show on the Mac |
 | 5 | Dashboard: Devices, iMessage Devices, Add Device, Use a Mac | Claude in Chrome | setup window shows the link and the token |
-| 6 | Download the app, install it into Applications, open it | Claude, after naming the file and its size | health check: app in Applications |
+| 6 | Download the app, check what kind of file it is (`file`: dmg, zip or pkg), install it into Applications, open it | Claude, after naming the file and its size | health check: app in Applications |
 | 7 | Accept the terms, paste the token, Sign In | Owner | dashboard shows **New device connected!** |
 | 8 | The app's Setup list: Full Disk Access, Control Messages, Notifications, Open at login | Owner, Claude guiding | every row green |
 | 9 | Stay awake: the app's **Turn sleep off**, or `sudo pmset -a sleep 0 disksleep 0 …` in the owner's terminal | Owner types the password | health check sleep rows PASS |
