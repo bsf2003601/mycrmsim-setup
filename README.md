@@ -1,8 +1,10 @@
-# mycrmsim-android-setup
+# mycrmsim-setup
 
-Unofficial Claude Code plugin for setting up and health-checking an Android phone that runs the myCRMSIM SMS Gateway app. Not made or endorsed by myCRMSIM.
+Claude Code plugin for setting up and health-checking myCRMSIM gateway lines: an Android phone running the SMS Gateway app, and a Mac running the iMessage gateway app.
 
-**This works on my end but is not guaranteed for every device.**
+Based on George Roros's [mycrmsim-android-setup](https://github.com/ai-agents-for-agencies-coaches/mycrmsim-android-setup) (MIT).
+
+**Proven on the devices listed below. Steps marked UNTESTED in the skills have not been run end to end on every device.**
 
 ## 1. Scope
 
@@ -30,11 +32,13 @@ Gateway app package name: `com.mysmsgateway.v2`. Override it with the `GATEWAY_P
 ## 3. Install
 
 ```text
-/plugin marketplace add ai-agents-for-agencies-coaches/mycrmsim-android-setup
-/plugin install mycrmsim-android-setup@mycrmsim-android-setup
+/plugin marketplace add bsf2003601/mycrmsim-setup
+/plugin install mycrmsim-setup@mycrmsim-setup
 ```
 
-Trigger phrases: "check the gateway phone", "set up this Android as a myCRMSIM gateway".
+Trigger phrases: "check the gateway phone", "set up this Android as a myCRMSIM gateway", "set up this Mac as an iMessage line", "run the mac health check".
+
+The iMessage skill runs on the gateway Mac itself: install Claude Code and this plugin on that Mac.
 
 ## 4. Components
 

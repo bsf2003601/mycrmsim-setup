@@ -1,11 +1,11 @@
 {
-  "name": "mycrmsim-android-setup",
-  "owner": { "name": "George Roros" },
+  "name": "mycrmsim-setup",
+  "owner": { "name": "myCRMSIM" },
   "plugins": [
     {
-      "name": "mycrmsim-android-setup",
+      "name": "mycrmsim-setup",
       "source": "./",
-      "description": "Unofficial. Claude Code sets up and health-checks an Android phone running the myCRMSIM SMS Gateway app."
+      "description": "Claude Code sets up and health-checks myCRMSIM gateway lines: an Android SMS phone and an iMessage Mac."
     }
   ]
 }
