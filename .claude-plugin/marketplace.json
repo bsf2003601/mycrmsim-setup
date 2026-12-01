@@ -1,11 +1,13 @@
 {
   "name": "mycrmsim-setup",
-  "owner": { "name": "myCRMSIM" },
+  "owner": {
+    "name": "myCRMSIM"
+  },
   "plugins": [
     {
       "name": "mycrmsim-setup",
       "source": "./",
-      "description": "Claude Code sets up and health-checks myCRMSIM gateway lines: an Android SMS phone and an iMessage Mac."
+      "description": "Claude Code sets up and health-checks myCRMSIM gateway lines: an Android SMS phone, an iMessage Mac and a WhatsApp number."
     }
   ]
 }

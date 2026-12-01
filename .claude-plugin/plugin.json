@@ -1,7 +1,18 @@
 {
   "name": "mycrmsim-setup",
-  "description": "Lets Claude Code set up and health-check myCRMSIM gateway lines: an Android phone running the SMS Gateway app over USB (adb), and a Mac running the iMessage gateway app, and walk the myCRMSIM and HighLevel dashboards through Claude in Chrome.",
+  "description": "Lets Claude Code set up and health-check myCRMSIM gateway lines: an Android phone running the SMS Gateway app over USB (adb), a Mac running the iMessage gateway app, and a WhatsApp number linked by QR code, and walk the myCRMSIM and HighLevel dashboards through Claude in Chrome.",
   "version": "0.1.0",
-  "author": { "name": "myCRMSIM" },
-  "keywords": ["mycrmsim", "sms-gateway", "android", "adb", "imessage", "mac", "gohighlevel"]
+  "author": {
+    "name": "myCRMSIM"
+  },
+  "keywords": [
+    "mycrmsim",
+    "sms-gateway",
+    "android",
+    "adb",
+    "imessage",
+    "mac",
+    "gohighlevel",
+    "whatsapp"
+  ]
 }
