@@ -43,6 +43,8 @@ Trigger phrases: "check the gateway phone", "set up this Android as a myCRMSIM g
 | `skills/gateway-health/SKILL.md` | skill | no | Connect over adb, run the health check, watch a batch |
 | `skills/gateway-setup/SKILL.md` | skill | yes, with owner approval per step | Run the 17 guide steps and verify each one |
 | `skills/gateway-undo/SKILL.md` | skill | yes, with owner approval per step | Put the phone back to normal: free its SIM in the dashboard, restore the default SMS app, remove the gateway app |
+| `skills/imessage-setup/SKILL.md` | skill | yes, on the Mac, with owner approval per step | Set up a Mac as an iMessage line: Messages, the gateway app, sleep settings, assigning it to a sub-account, the test. Also the Mac health check. Claude Code runs on the gateway Mac |
+| `scripts/mac_health_check.sh` | script | no | Run on the gateway Mac. Checks macOS version, the app is in Applications and running, sleep settings, mains power, automatic login. `PASS`/`WARN`/`FAIL`, exit 1 on a failure. Never prints the Apple ID. `MAC_APP_ID` for a white-label build |
 | `scripts/health_check.sh` | script | no | Prints `PASS`, `WARN` or `FAIL` per check. Exit 0 when nothing failed, 1 on a failure, 2 when adb is missing |
 | `scripts/watch_gateway.sh [seconds]` | script | no | Polls every 60 seconds by default. Prints one line only when the state changes |
 | `scripts/recheck_status.py <ids file>` | script | no | Reads one HighLevel message id per line and prints each status. Exit 1 when any message is `failed` |
